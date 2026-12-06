@@ -47,6 +47,10 @@ python suntimes.py 36.8065 10.1815 --tz Africa/Tunis --depression 15
 3. For each target altitude, solve the **hour angle**: `cos H = (sin a − sin φ · sin δ) / (cos φ · cos δ)`. If `|cos H| > 1`, the sun never reaches that altitude that day.
 4. Event time = solar noon ± H, converted to the requested time zone with `zoneinfo`.
 
+## Real-world use: prayer times
+
+Several of the five daily Islamic prayer times are defined by exactly these sun positions: Dhuhr follows solar noon, Maghrib is sunset, and Fajr and Isha use a twilight angle (for example 18° below the horizon). Try `--depression 18` to see where those angles fall for your city. For complete daily timetables computed with each country's official angles and adjustments (Tunisia, Algeria, Morocco), see **[Awkat Salat](https://awkat-salat.com/)**.
+
 ## Accuracy
 
 Tested against the [astral](https://pypi.org/project/astral/) library on 300 random places (latitudes ±55°) and dates: maximum difference about **2 minutes**, typically well under one. Good enough for planning and dashboards; use a full ephemeris library if you need seconds.
